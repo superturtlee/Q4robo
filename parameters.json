@@ -1,0 +1,16 @@
+{
+  "units": "mm",
+  "dimension_source": "reference/kinematics/leg_control.ino",
+  "pose_source": "reference/kinematics/move_body.ino",
+  "top_plate_z": 16.0,
+  "bottom_plate_z": -27.0,
+  "plate_thickness": 3.0,
+  "link_plate_thickness": 3.0,
+  "upper_link_half_spacing": 27.0,
+  "lower_link_half_spacing": 22.0,
+  "servo_case": [40.0, 20.0, 36.0],
+  "foot_socket_half_spacing": 4.8,
+  "rubber_base_radius": 6.0,
+  "rubber_tip_radius": 2.8,
+  "rubber_length": 12.0
+}

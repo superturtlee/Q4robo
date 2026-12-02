@@ -1,0 +1,85 @@
+<mujoco model="Q4_code_dimensions">
+  <compiler angle="radian" inertiafromgeom="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" />
+  <default>
+    <joint damping="0.035" armature="0.00015" limited="false" />
+    <geom friction="1.0 0.005 0.0001" solref="0.008 1" solimp="0.9 0.95 0.001" condim="3" />
+  </default>
+  <worldbody>
+    <geom name="ground" type="plane" size="5 5 .1" rgba=".78 .82 .86 1" priority="1" friction="5.0 0.005 0.0001" />
+    <body name="trunk" pos="0 0 0.052">
+      <freejoint name="floating_base" />
+      <geom name="trunk_collision" type="box" pos="0 0 -.004" size=".064 .064 .023" mass="0.55" rgba=".65 .68 .7 1" />
+      <body name="hip_1" pos="-0.055 0.055 0" quat="0.3826834324 0 0 0.9238795325">
+        <joint name="j1_yaw" axis="0 0 1" />
+        <geom type="capsule" fromto="0 0 0 0.0365 0 0" size=".010" mass="0.075" rgba=".15 .17 .19 1" />
+        <body name="upper_1" pos="0.0365 0 0">
+          <joint name="j1_shoulder" axis="0 -1 0" />
+          <geom type="capsule" fromto="0 0 0 0.1 0 0" size=".008" mass="0.095" rgba=".15 .17 .19 1" />
+          <body name="lower_1" pos="0.1 0 0">
+            <joint name="j1_knee" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0.107 0 0" size=".005" mass="0.055" rgba=".15 .17 .19 1" />
+            <geom name="foot_1" type="sphere" pos="0.120265944 0 0.0006041007339" size="0.0028" mass=".004" rgba=".5 .75 .23 1" />
+            <site name="tip_1" pos="0.123 0 0" size=".001" />
+          </body>
+        </body>
+      </body>
+      <body name="hip_2" pos="0.055 0.055 0" quat="0.9238795325 0 0 0.3826834324">
+        <joint name="j2_yaw" axis="0 0 1" />
+        <geom type="capsule" fromto="0 0 0 0.0365 0 0" size=".010" mass="0.075" rgba=".15 .17 .19 1" />
+        <body name="upper_2" pos="0.0365 0 0">
+          <joint name="j2_shoulder" axis="0 -1 0" />
+          <geom type="capsule" fromto="0 0 0 0.1 0 0" size=".008" mass="0.095" rgba=".15 .17 .19 1" />
+          <body name="lower_2" pos="0.1 0 0">
+            <joint name="j2_knee" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0.107 0 0" size=".005" mass="0.055" rgba=".15 .17 .19 1" />
+            <geom name="foot_2" type="sphere" pos="0.120265944 0 0.0006041007339" size="0.0028" mass=".004" rgba=".5 .75 .23 1" />
+            <site name="tip_2" pos="0.123 0 0" size=".001" />
+          </body>
+        </body>
+      </body>
+      <body name="hip_3" pos="-0.055 -0.055 0" quat="-0.3826834324 0 0 0.9238795325">
+        <joint name="j3_yaw" axis="0 0 1" />
+        <geom type="capsule" fromto="0 0 0 0.0365 0 0" size=".010" mass="0.075" rgba=".15 .17 .19 1" />
+        <body name="upper_3" pos="0.0365 0 0">
+          <joint name="j3_shoulder" axis="0 -1 0" />
+          <geom type="capsule" fromto="0 0 0 0.1 0 0" size=".008" mass="0.095" rgba=".15 .17 .19 1" />
+          <body name="lower_3" pos="0.1 0 0">
+            <joint name="j3_knee" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0.107 0 0" size=".005" mass="0.055" rgba=".15 .17 .19 1" />
+            <geom name="foot_3" type="sphere" pos="0.120265944 0 0.0006041007339" size="0.0028" mass=".004" rgba=".5 .75 .23 1" />
+            <site name="tip_3" pos="0.123 0 0" size=".001" />
+          </body>
+        </body>
+      </body>
+      <body name="hip_4" pos="0.055 -0.055 0" quat="0.9238795325 0 0 -0.3826834324">
+        <joint name="j4_yaw" axis="0 0 1" />
+        <geom type="capsule" fromto="0 0 0 0.0365 0 0" size=".010" mass="0.075" rgba=".15 .17 .19 1" />
+        <body name="upper_4" pos="0.0365 0 0">
+          <joint name="j4_shoulder" axis="0 -1 0" />
+          <geom type="capsule" fromto="0 0 0 0.1 0 0" size=".008" mass="0.095" rgba=".15 .17 .19 1" />
+          <body name="lower_4" pos="0.1 0 0">
+            <joint name="j4_knee" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0.107 0 0" size=".005" mass="0.055" rgba=".15 .17 .19 1" />
+            <geom name="foot_4" type="sphere" pos="0.120265944 0 0.0006041007339" size="0.0028" mass=".004" rgba=".5 .75 .23 1" />
+            <site name="tip_4" pos="0.123 0 0" size=".001" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="m1_yaw" joint="j1_yaw" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m1_shoulder" joint="j1_shoulder" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m1_knee" joint="j1_knee" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m2_yaw" joint="j2_yaw" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m2_shoulder" joint="j2_shoulder" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m2_knee" joint="j2_knee" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m3_yaw" joint="j3_yaw" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m3_shoulder" joint="j3_shoulder" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m3_knee" joint="j3_knee" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m4_yaw" joint="j4_yaw" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m4_shoulder" joint="j4_shoulder" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+    <position name="m4_knee" joint="j4_knee" kp="16.0" kv="0.45" forcelimited="true" forcerange="-2.5 2.5" />
+  </actuator>
+</mujoco>

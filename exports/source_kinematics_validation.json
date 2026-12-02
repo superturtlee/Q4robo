@@ -1,0 +1,272 @@
+{
+  "method": "Unmodified leg_control.ino compiled locally with no-op servo/Serial stubs; 3 poses x 4 legs.",
+  "count": 12,
+  "max_roundtrip_error_mm": 4.465046552185954e-05,
+  "cad_reference_pose_matches_original_source": true,
+  "results": [
+    {
+      "test": 0,
+      "leg": 1,
+      "target_mm": [
+        -150.0,
+        150.0,
+        -50.0
+      ],
+      "source_fk_mm": [
+        -150.0,
+        150.0,
+        -50.0000114441
+      ],
+      "source_joint_angles_rad": [
+        -0.0,
+        0.776843130589,
+        -2.13017940521
+      ],
+      "source_roundtrip_error_mm": 1.144409999653817e-05,
+      "python_vs_source_fk_error_mm": 7.15389803810175e-07,
+      "python_vs_source_angle_error_rad": 1.3028640388768054e-07
+    },
+    {
+      "test": 0,
+      "leg": 2,
+      "target_mm": [
+        150.0,
+        150.0,
+        -50.0
+      ],
+      "source_fk_mm": [
+        150.000030518,
+        150.000030518,
+        -49.9999885559
+      ],
+      "source_joint_angles_rad": [
+        -0.0,
+        0.776843309402,
+        -2.13017916679
+      ],
+      "source_roundtrip_error_mm": 4.465046552185954e-05,
+      "python_vs_source_fk_error_mm": 5.073050914429705e-06,
+      "python_vs_source_angle_error_rad": 2.981394731094156e-07
+    },
+    {
+      "test": 0,
+      "leg": 3,
+      "target_mm": [
+        -150.0,
+        -150.0,
+        -50.0
+      ],
+      "source_fk_mm": [
+        -150.0,
+        -150.000015259,
+        -49.9999923706
+      ],
+      "source_joint_angles_rad": [
+        -0.0,
+        0.776843309402,
+        -2.13017940521
+      ],
+      "source_roundtrip_error_mm": 1.706003592183357e-05,
+      "python_vs_source_fk_error_mm": 1.0932388684753345e-05,
+      "python_vs_source_angle_error_rad": 5.971947336647077e-08
+    },
+    {
+      "test": 0,
+      "leg": 4,
+      "target_mm": [
+        150.0,
+        -150.0,
+        -50.0
+      ],
+      "source_fk_mm": [
+        150.0,
+        -150.0,
+        -50.0000114441
+      ],
+      "source_joint_angles_rad": [
+        -0.0,
+        0.776843130589,
+        -2.13017940521
+      ],
+      "source_roundtrip_error_mm": 1.144409999653817e-05,
+      "python_vs_source_fk_error_mm": 7.15389803810175e-07,
+      "python_vs_source_angle_error_rad": 1.3028640388768054e-07
+    },
+    {
+      "test": 1,
+      "leg": 1,
+      "target_mm": [
+        -160.0,
+        130.0,
+        -75.0
+      ],
+      "source_fk_mm": [
+        -160.0,
+        130.0,
+        -74.9999923706
+      ],
+      "source_joint_angles_rad": [
+        0.165148749948,
+        0.499605834484,
+        -2.03171181679
+      ],
+      "source_roundtrip_error_mm": 7.629400002429065e-06,
+      "python_vs_source_fk_error_mm": 1.1918740588679261e-05,
+      "python_vs_source_angle_error_rad": 1.2395474868753809e-07
+    },
+    {
+      "test": 1,
+      "leg": 2,
+      "target_mm": [
+        160.0,
+        130.0,
+        -75.0
+      ],
+      "source_fk_mm": [
+        159.999984741,
+        129.999984741,
+        -74.9999923706
+      ],
+      "source_joint_angles_rad": [
+        -0.165148749948,
+        0.499605834484,
+        -2.03171205521
+      ],
+      "source_roundtrip_error_mm": 2.2888466678907065e-05,
+      "python_vs_source_fk_error_mm": 1.627737462796995e-05,
+      "python_vs_source_angle_error_rad": 3.623747484304829e-07
+    },
+    {
+      "test": 1,
+      "leg": 3,
+      "target_mm": [
+        -160.0,
+        -130.0,
+        -75.0
+      ],
+      "source_fk_mm": [
+        -160.0,
+        -130.0,
+        -74.9999923706
+      ],
+      "source_joint_angles_rad": [
+        -0.165148749948,
+        0.499605834484,
+        -2.03171181679
+      ],
+      "source_roundtrip_error_mm": 7.629400002429065e-06,
+      "python_vs_source_fk_error_mm": 1.1918740615834897e-05,
+      "python_vs_source_angle_error_rad": 1.2395474868753809e-07
+    },
+    {
+      "test": 1,
+      "leg": 4,
+      "target_mm": [
+        160.0,
+        -130.0,
+        -75.0
+      ],
+      "source_fk_mm": [
+        160.0,
+        -130.000015259,
+        -74.9999923706
+      ],
+      "source_joint_angles_rad": [
+        0.165148615837,
+        0.499605834484,
+        -2.03171181679
+      ],
+      "source_roundtrip_error_mm": 1.706003592183357e-05,
+      "python_vs_source_fk_error_mm": 1.6744739946585715e-05,
+      "python_vs_source_angle_error_rad": 1.2395474868753809e-07
+    },
+    {
+      "test": 2,
+      "leg": 1,
+      "target_mm": [
+        -130.0,
+        170.0,
+        -35.0
+      ],
+      "source_fk_mm": [
+        -130.0,
+        170.000015259,
+        -34.9999923706
+      ],
+      "source_joint_angles_rad": [
+        -0.207496196032,
+        0.939067602158,
+        -2.16362786293
+      ],
+      "source_roundtrip_error_mm": 1.706003592183357e-05,
+      "python_vs_source_fk_error_mm": 1.3412752013107952e-05,
+      "python_vs_source_angle_error_rad": 6.968304699928041e-08
+    },
+    {
+      "test": 2,
+      "leg": 2,
+      "target_mm": [
+        130.0,
+        170.0,
+        -35.0
+      ],
+      "source_fk_mm": [
+        130.0,
+        170.000015259,
+        -34.9999923706
+      ],
+      "source_joint_angles_rad": [
+        0.207496196032,
+        0.939067602158,
+        -2.16362786293
+      ],
+      "source_roundtrip_error_mm": 1.706003592183357e-05,
+      "python_vs_source_fk_error_mm": 1.3412752013107952e-05,
+      "python_vs_source_angle_error_rad": 6.968304699928041e-08
+    },
+    {
+      "test": 2,
+      "leg": 3,
+      "target_mm": [
+        -130.0,
+        -170.0,
+        -35.0
+      ],
+      "source_fk_mm": [
+        -130.0,
+        -170.000015259,
+        -34.9999923706
+      ],
+      "source_joint_angles_rad": [
+        0.207496196032,
+        0.939067602158,
+        -2.16362786293
+      ],
+      "source_roundtrip_error_mm": 1.706003592183357e-05,
+      "python_vs_source_fk_error_mm": 1.3412752029972588e-05,
+      "python_vs_source_angle_error_rad": 6.96830468882581e-08
+    },
+    {
+      "test": 2,
+      "leg": 4,
+      "target_mm": [
+        130.0,
+        -170.0,
+        -35.0
+      ],
+      "source_fk_mm": [
+        130.0,
+        -170.0,
+        -35.0000038147
+      ],
+      "source_joint_angles_rad": [
+        -0.207496196032,
+        0.939067482948,
+        -2.16362786293
+      ],
+      "source_roundtrip_error_mm": 3.814700001214533e-06,
+      "python_vs_source_fk_error_mm": 5.8470345240241036e-06,
+      "python_vs_source_angle_error_rad": 4.95269529832143e-08
+    }
+  ]
+}

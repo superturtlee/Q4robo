@@ -1,0 +1,544 @@
+{
+  "native_servo_stability": [
+    {
+      "name": "show_foot_tip_body.ino",
+      "source_sha256": "f95bfe2a111e1887f315ef9bd764ebbdd68f804d96982fddf145bc3533f7b60f",
+      "status": "finished",
+      "error": "",
+      "simulated_seconds": 12.000000000000677,
+      "setup_finished": true,
+      "servo_commands": 0,
+      "servo_clamps": 0,
+      "initial_xyz_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "final_xyz_m": [
+        -1.5818104897119493e-09,
+        1.3777940454480703e-10,
+        0.04792650964603022
+      ],
+      "displacement_xyz_m": [
+        -1.5818104897119493e-09,
+        1.3777940454480703e-10,
+        -0.004073490353969776
+      ],
+      "horizontal_displacement_m": 1.5877996062726174e-09,
+      "final_horizontal_speed_m_s": 2.5679946063271506e-10,
+      "final_joint_speed_max_rad_s": 8.382161723696888e-10,
+      "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+      "maximum_tilt_deg": 0.0,
+      "maximum_contacts": 4,
+      "contact_sample_fraction": 0.9966777408637874,
+      "ground_friction_history": [
+        {
+          "time_s": 0.0,
+          "coefficient": 5.0
+        }
+      ],
+      "serial_inputs": [],
+      "finite_state": true,
+      "physics": {
+        "timestep_s": 0.002,
+        "gravity_m_s2": -9.81,
+        "body_mass_kg": 0.55,
+        "hip_mass_kg": 0.075,
+        "upper_mass_kg": 0.095,
+        "lower_mass_kg": 0.055,
+        "servo_kp_nm_rad": 16.0,
+        "servo_kd_nm_s_rad": 0.45,
+        "servo_torque_limit_nm": 2.5,
+        "servo_speed_deg_s": 300.0,
+        "foot_friction": 1.0,
+        "ground_friction": 5.0,
+        "foot_radius_m": 0.0028,
+        "initial_body_height_m": 0.052,
+        "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+      }
+    },
+    {
+      "name": "trot_forward.ino",
+      "source_sha256": "63f382afcc6a7360b99c7f3419c6c77dcb4ca9ecb8836b4c0ce0426b4e1b772c",
+      "status": "finished",
+      "error": "",
+      "simulated_seconds": 12.000000000000677,
+      "setup_finished": true,
+      "servo_commands": 228,
+      "servo_clamps": 12,
+      "initial_xyz_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "final_xyz_m": [
+        0.010410347427418733,
+        0.437277857693951,
+        0.05838663828557878
+      ],
+      "displacement_xyz_m": [
+        0.010410347427418733,
+        0.437277857693951,
+        0.006386638285578783
+      ],
+      "horizontal_displacement_m": 0.43740176058512936,
+      "final_horizontal_speed_m_s": 2.2154048467266908e-10,
+      "final_joint_speed_max_rad_s": 3.0732006800547893e-10,
+      "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+      "maximum_tilt_deg": 20.148620621506087,
+      "maximum_contacts": 4,
+      "contact_sample_fraction": 0.9883720930232558,
+      "ground_friction_history": [
+        {
+          "time_s": 0.0,
+          "coefficient": 5.0
+        }
+      ],
+      "serial_inputs": [],
+      "finite_state": true,
+      "physics": {
+        "timestep_s": 0.002,
+        "gravity_m_s2": -9.81,
+        "body_mass_kg": 0.55,
+        "hip_mass_kg": 0.075,
+        "upper_mass_kg": 0.095,
+        "lower_mass_kg": 0.055,
+        "servo_kp_nm_rad": 16.0,
+        "servo_kd_nm_s_rad": 0.45,
+        "servo_torque_limit_nm": 2.5,
+        "servo_speed_deg_s": 300.0,
+        "foot_friction": 1.0,
+        "ground_friction": 5.0,
+        "foot_radius_m": 0.0028,
+        "initial_body_height_m": 0.052,
+        "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+      }
+    },
+    {
+      "name": "spin.ino",
+      "source_sha256": "835692394d95362adf66160b02a354938a2061b980845740e3f69a148c51d09f",
+      "status": "finished",
+      "error": "",
+      "simulated_seconds": 12.000000000000677,
+      "setup_finished": true,
+      "servo_commands": 156,
+      "servo_clamps": 0,
+      "initial_xyz_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "final_xyz_m": [
+        -4.2100461355222465e-05,
+        -4.027321870902323e-05,
+        0.05803950630860238
+      ],
+      "displacement_xyz_m": [
+        -4.2100461355222465e-05,
+        -4.027321870902323e-05,
+        0.00603950630860238
+      ],
+      "horizontal_displacement_m": 5.826131642442865e-05,
+      "final_horizontal_speed_m_s": 2.6135377075007805e-10,
+      "final_joint_speed_max_rad_s": 2.280530237699236e-09,
+      "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+      "maximum_tilt_deg": 0.028652159099337268,
+      "maximum_contacts": 4,
+      "contact_sample_fraction": 0.9966777408637874,
+      "ground_friction_history": [
+        {
+          "time_s": 0.0,
+          "coefficient": 5.0
+        }
+      ],
+      "serial_inputs": [],
+      "finite_state": true,
+      "physics": {
+        "timestep_s": 0.002,
+        "gravity_m_s2": -9.81,
+        "body_mass_kg": 0.55,
+        "hip_mass_kg": 0.075,
+        "upper_mass_kg": 0.095,
+        "lower_mass_kg": 0.055,
+        "servo_kp_nm_rad": 16.0,
+        "servo_kd_nm_s_rad": 0.45,
+        "servo_torque_limit_nm": 2.5,
+        "servo_speed_deg_s": 300.0,
+        "foot_friction": 1.0,
+        "ground_friction": 5.0,
+        "foot_radius_m": 0.0028,
+        "initial_body_height_m": 0.052,
+        "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+      }
+    },
+    {
+      "name": "intermittent_forward.ino",
+      "source_sha256": "ce78f1332b3a52be8be5516e1b0e4adfae4606f02253fc0cbea3d48a676e2a9d",
+      "status": "finished",
+      "error": "",
+      "simulated_seconds": 12.000000000000677,
+      "setup_finished": true,
+      "servo_commands": 252,
+      "servo_clamps": 12,
+      "initial_xyz_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "final_xyz_m": [
+        0.06963765212890499,
+        0.417139384391884,
+        0.09909084401632014
+      ],
+      "displacement_xyz_m": [
+        0.06963765212890499,
+        0.417139384391884,
+        0.04709084401632014
+      ],
+      "horizontal_displacement_m": 0.4229121287039027,
+      "final_horizontal_speed_m_s": 1.239899490075941e-08,
+      "final_joint_speed_max_rad_s": 5.156241992788187e-07,
+      "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+      "maximum_tilt_deg": 0.7471011559857917,
+      "maximum_contacts": 4,
+      "contact_sample_fraction": 0.9966777408637874,
+      "ground_friction_history": [
+        {
+          "time_s": 0.0,
+          "coefficient": 5.0
+        }
+      ],
+      "serial_inputs": [],
+      "finite_state": true,
+      "physics": {
+        "timestep_s": 0.002,
+        "gravity_m_s2": -9.81,
+        "body_mass_kg": 0.55,
+        "hip_mass_kg": 0.075,
+        "upper_mass_kg": 0.095,
+        "lower_mass_kg": 0.055,
+        "servo_kp_nm_rad": 16.0,
+        "servo_kd_nm_s_rad": 0.45,
+        "servo_torque_limit_nm": 2.5,
+        "servo_speed_deg_s": 300.0,
+        "foot_friction": 1.0,
+        "ground_friction": 5.0,
+        "foot_radius_m": 0.0028,
+        "initial_body_height_m": 0.052,
+        "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+      }
+    }
+  ],
+  "browser_serial_and_friction": {
+    "passed": [
+      "upload INO",
+      "compile and run",
+      "Serial readStringUntil",
+      "serial servo command",
+      "encoder readback",
+      "live friction",
+      "pause holds time",
+      "queue serial while paused",
+      "resume",
+      "reset preserves friction",
+      "reset clears serial"
+    ],
+    "page_errors": []
+  },
+  "browser_current_model": {
+    "page_errors": [],
+    "report": {
+      "name": "spin.ino",
+      "source_sha256": "",
+      "status": "compiling",
+      "error": "",
+      "simulated_seconds": 0.0,
+      "setup_finished": false,
+      "servo_commands": 0,
+      "servo_clamps": 0,
+      "initial_xyz_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "final_xyz_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "displacement_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "horizontal_displacement_m": 0.0,
+      "final_horizontal_speed_m_s": 0.0,
+      "final_joint_speed_max_rad_s": 0.0,
+      "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+      "maximum_tilt_deg": 0.0,
+      "maximum_contacts": 0,
+      "contact_sample_fraction": 0.0,
+      "ground_friction_history": [
+        {
+          "time_s": 0.0,
+          "coefficient": 5.0
+        }
+      ],
+      "serial_inputs": [],
+      "finite_state": true,
+      "physics": {
+        "timestep_s": 0.002,
+        "gravity_m_s2": -9.81,
+        "body_mass_kg": 0.55,
+        "hip_mass_kg": 0.075,
+        "upper_mass_kg": 0.095,
+        "lower_mass_kg": 0.055,
+        "servo_kp_nm_rad": 16.0,
+        "servo_kd_nm_s_rad": 0.45,
+        "servo_torque_limit_nm": 2.5,
+        "servo_speed_deg_s": 300.0,
+        "foot_friction": 1.0,
+        "ground_friction": 5.0,
+        "foot_radius_m": 0.0028,
+        "initial_body_height_m": 0.052,
+        "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+      }
+    },
+    "contact_indicator": "4 / 4",
+    "speed_indicator": "0.0 mm/s"
+  },
+  "physics_and_kinematics": {
+    "kinematics": true,
+    "contact_friction": true,
+    "runs": [
+      {
+        "name": "show_foot_tip_body.ino",
+        "source_sha256": "f95bfe2a111e1887f315ef9bd764ebbdd68f804d96982fddf145bc3533f7b60f",
+        "status": "finished",
+        "error": "",
+        "simulated_seconds": 12.000000000000677,
+        "setup_finished": true,
+        "servo_commands": 0,
+        "servo_clamps": 0,
+        "initial_xyz_m": [
+          0.0,
+          0.0,
+          0.052
+        ],
+        "final_xyz_m": [
+          -1.5818104897119493e-09,
+          1.3777940454480703e-10,
+          0.04792650964603022
+        ],
+        "displacement_xyz_m": [
+          -1.5818104897119493e-09,
+          1.3777940454480703e-10,
+          -0.004073490353969776
+        ],
+        "horizontal_displacement_m": 1.5877996062726174e-09,
+        "final_horizontal_speed_m_s": 2.5679946063271506e-10,
+        "final_joint_speed_max_rad_s": 8.382161723696888e-10,
+        "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+        "maximum_tilt_deg": 0.0,
+        "maximum_contacts": 4,
+        "contact_sample_fraction": 0.9966777408637874,
+        "ground_friction_history": [
+          {
+            "time_s": 0.0,
+            "coefficient": 5.0
+          }
+        ],
+        "serial_inputs": [],
+        "finite_state": true,
+        "physics": {
+          "timestep_s": 0.002,
+          "gravity_m_s2": -9.81,
+          "body_mass_kg": 0.55,
+          "hip_mass_kg": 0.075,
+          "upper_mass_kg": 0.095,
+          "lower_mass_kg": 0.055,
+          "servo_kp_nm_rad": 16.0,
+          "servo_kd_nm_s_rad": 0.45,
+          "servo_torque_limit_nm": 2.5,
+          "servo_speed_deg_s": 300.0,
+          "foot_friction": 1.0,
+          "ground_friction": 5.0,
+          "foot_radius_m": 0.0028,
+          "initial_body_height_m": 0.052,
+          "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+        }
+      },
+      {
+        "name": "trot_forward.ino",
+        "source_sha256": "63f382afcc6a7360b99c7f3419c6c77dcb4ca9ecb8836b4c0ce0426b4e1b772c",
+        "status": "finished",
+        "error": "",
+        "simulated_seconds": 12.000000000000677,
+        "setup_finished": true,
+        "servo_commands": 228,
+        "servo_clamps": 12,
+        "initial_xyz_m": [
+          0.0,
+          0.0,
+          0.052
+        ],
+        "final_xyz_m": [
+          0.010410347427418733,
+          0.437277857693951,
+          0.05838663828557878
+        ],
+        "displacement_xyz_m": [
+          0.010410347427418733,
+          0.437277857693951,
+          0.006386638285578783
+        ],
+        "horizontal_displacement_m": 0.43740176058512936,
+        "final_horizontal_speed_m_s": 2.2154048467266908e-10,
+        "final_joint_speed_max_rad_s": 3.0732006800547893e-10,
+        "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+        "maximum_tilt_deg": 20.148620621506087,
+        "maximum_contacts": 4,
+        "contact_sample_fraction": 0.9883720930232558,
+        "ground_friction_history": [
+          {
+            "time_s": 0.0,
+            "coefficient": 5.0
+          }
+        ],
+        "serial_inputs": [],
+        "finite_state": true,
+        "physics": {
+          "timestep_s": 0.002,
+          "gravity_m_s2": -9.81,
+          "body_mass_kg": 0.55,
+          "hip_mass_kg": 0.075,
+          "upper_mass_kg": 0.095,
+          "lower_mass_kg": 0.055,
+          "servo_kp_nm_rad": 16.0,
+          "servo_kd_nm_s_rad": 0.45,
+          "servo_torque_limit_nm": 2.5,
+          "servo_speed_deg_s": 300.0,
+          "foot_friction": 1.0,
+          "ground_friction": 5.0,
+          "foot_radius_m": 0.0028,
+          "initial_body_height_m": 0.052,
+          "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+        }
+      },
+      {
+        "name": "spin.ino",
+        "source_sha256": "835692394d95362adf66160b02a354938a2061b980845740e3f69a148c51d09f",
+        "status": "finished",
+        "error": "",
+        "simulated_seconds": 12.000000000000677,
+        "setup_finished": true,
+        "servo_commands": 156,
+        "servo_clamps": 0,
+        "initial_xyz_m": [
+          0.0,
+          0.0,
+          0.052
+        ],
+        "final_xyz_m": [
+          -4.2100461355222465e-05,
+          -4.027321870902323e-05,
+          0.05803950630860238
+        ],
+        "displacement_xyz_m": [
+          -4.2100461355222465e-05,
+          -4.027321870902323e-05,
+          0.00603950630860238
+        ],
+        "horizontal_displacement_m": 5.826131642442865e-05,
+        "final_horizontal_speed_m_s": 2.6135377075007805e-10,
+        "final_joint_speed_max_rad_s": 2.280530237699236e-09,
+        "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+        "maximum_tilt_deg": 0.028652159099337268,
+        "maximum_contacts": 4,
+        "contact_sample_fraction": 0.9966777408637874,
+        "ground_friction_history": [
+          {
+            "time_s": 0.0,
+            "coefficient": 5.0
+          }
+        ],
+        "serial_inputs": [],
+        "finite_state": true,
+        "physics": {
+          "timestep_s": 0.002,
+          "gravity_m_s2": -9.81,
+          "body_mass_kg": 0.55,
+          "hip_mass_kg": 0.075,
+          "upper_mass_kg": 0.095,
+          "lower_mass_kg": 0.055,
+          "servo_kp_nm_rad": 16.0,
+          "servo_kd_nm_s_rad": 0.45,
+          "servo_torque_limit_nm": 2.5,
+          "servo_speed_deg_s": 300.0,
+          "foot_friction": 1.0,
+          "ground_friction": 5.0,
+          "foot_radius_m": 0.0028,
+          "initial_body_height_m": 0.052,
+          "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+        }
+      },
+      {
+        "name": "intermittent_forward.ino",
+        "source_sha256": "ce78f1332b3a52be8be5516e1b0e4adfae4606f02253fc0cbea3d48a676e2a9d",
+        "status": "finished",
+        "error": "",
+        "simulated_seconds": 12.000000000000677,
+        "setup_finished": true,
+        "servo_commands": 252,
+        "servo_clamps": 12,
+        "initial_xyz_m": [
+          0.0,
+          0.0,
+          0.052
+        ],
+        "final_xyz_m": [
+          0.06963765212890499,
+          0.417139384391884,
+          0.09909084401632014
+        ],
+        "displacement_xyz_m": [
+          0.06963765212890499,
+          0.417139384391884,
+          0.04709084401632014
+        ],
+        "horizontal_displacement_m": 0.4229121287039027,
+        "final_horizontal_speed_m_s": 1.239899490075941e-08,
+        "final_joint_speed_max_rad_s": 5.156241992788187e-07,
+        "servo_integration": "MuJoCo native position actuator, implicit velocity feedback",
+        "maximum_tilt_deg": 0.7471011559857917,
+        "maximum_contacts": 4,
+        "contact_sample_fraction": 0.9966777408637874,
+        "ground_friction_history": [
+          {
+            "time_s": 0.0,
+            "coefficient": 5.0
+          }
+        ],
+        "serial_inputs": [],
+        "finite_state": true,
+        "physics": {
+          "timestep_s": 0.002,
+          "gravity_m_s2": -9.81,
+          "body_mass_kg": 0.55,
+          "hip_mass_kg": 0.075,
+          "upper_mass_kg": 0.095,
+          "lower_mass_kg": 0.055,
+          "servo_kp_nm_rad": 16.0,
+          "servo_kd_nm_s_rad": 0.45,
+          "servo_torque_limit_nm": 2.5,
+          "servo_speed_deg_s": 300.0,
+          "foot_friction": 1.0,
+          "ground_friction": 5.0,
+          "foot_radius_m": 0.0028,
+          "initial_body_height_m": 0.052,
+          "note": "Mass, inertia, friction, torque, speed and contact compliance are unmeasured simulation assumptions. Geometry follows the corrected CAD kinematic chain."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "snapshot": "show_foot_tip_body.ino",
+    "source": "/home/wyb/Documents/四足机器人资源包/07-基于运动学正解的查看足尖位置的功能开发/show_foot_tip_body/show_foot_tip_body.ino",
+    "sha256": "87a9849c65c81f4ba4e507986f50c9e2aa821b23810f7209b43edb1a3b3c7892"
+  },
+  {
+    "snapshot": "leg_control.ino",
+    "source": "/home/wyb/Documents/四足机器人资源包/08-基于运动学逆解的指定足尖位置的运动功能开发/leg_control/leg_control.ino",
+    "sha256": "d95b8281ae2262a43f4848096d786896102b93b9a60b751701f6dfe4503e65b1"
+  },
+  {
+    "snapshot": "move_body.ino",
+    "source": "/home/wyb/Documents/四足机器人资源包/09-躯干姿态控制功能开发/move_body/move_body.ino",
+    "sha256": "b2c4a001f3f43a740756dd33ca395e1cc3fa0f744550713ae3bd6e928038cb68"
+  },
+  {
+    "snapshot": "calibrate.ino",
+    "source": "/home/wyb/Documents/四足机器人资源包/05-标定功能的开发/calibrate/calibrate.ino",
+    "sha256": "6d5402a4e82cd43155d08f0df1e1a0c178acd98874b73989c2077b46e60217c5"
+  }
+]

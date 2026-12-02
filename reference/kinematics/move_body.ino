@@ -1,0 +1,401 @@
+#include <servo_A15_ST_LC_arduino_lib_DR.h> // 包含舵机库头文件
+A15_ST_LC se(0);  // 引入舵机库
+
+int idlist[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};   //定义id号列表
+float L[3] = {36.5, 100, 123};  //初始化尺寸参数
+float angle_0[12] = {150.1, 129, 138.1, 134.6, 137.8, 137.8, 135, 137.2, 127.4, 124.2, 128, 141}; //初始姿态角度
+int a = 110;
+int b = 110;  //初始化躯干尺寸参数
+float B = 2 * atan2(a,b);   //中间变量赋值
+float angle_i[12] = {0};    //用于记录舵机角度
+float theta_i[12] = {0};    //用于记录模型关节角度
+float P_i[12] = {0};    //用于记录足尖在躯干坐标系下的坐标
+float p_i[12] = {0};    //用于记录足尖在对应腿部坐标系下的坐标
+float TOi0[4][4] = {{-cos(B / 2),-sin(B / 2),0, -b / 2},{sin(B / 2),-cos(B / 2),0, a / 2},{0,0,1,0},{0,0,0,1}};   //第一条腿变换矩阵
+float TOi1[4][4] = {{cos(B / 2),-sin(B / 2),0, b / 2},{sin(B / 2),cos(B / 2),0, a / 2},{0,0,1,0},{0,0,0,1}};  //第二条腿变换矩阵
+float TOi2[4][4] = {{-cos(B / 2),sin(B / 2),0, -b / 2},{-sin(B / 2),-cos(B / 2),0, -a / 2},{0,0,1,0},{0,0,0,1}};  //第三条腿变换矩阵
+float TOi3[4][4] = {{cos(B / 2),sin(B / 2),0, b / 2},{-sin(B / 2),cos(B / 2),0, -a / 2},{0,0,1,0},{0,0,0,1}}; //第四条腿变换矩阵
+
+void show_foot_tip_body()
+{
+  for(int j=0;j<12;j++)
+  {
+    angle_i[j] = se.get_state(j+1, 2, 0);   //获取当前姿态下各舵机角度
+    delay(100);
+  }
+  //四足机器人第一条腿
+  theta_i[0] = -(angle_i[0] - angle_0[0]) * PI / 180;
+  theta_i[1] = -(angle_i[1] - angle_0[1]) * PI / 180;
+  theta_i[2] = (angle_i[2] - angle_0[2]) * PI / 180;    //根据舵机角度和舵机安装方式求解模型关节角度，并转换为弧度制
+  P_i[0] = -b / 2 - cos(B / 2 - theta_i[0]) * (L[0] + L[1] * cos(theta_i[1]) + L[2] * cos(theta_i[1] + theta_i[2]));
+  P_i[1] = a / 2 + sin(B / 2 - theta_i[0]) * (L[0] + L[1] * cos(theta_i[1]) + L[2] * cos(theta_i[1] + theta_i[2]));
+  P_i[2] = L[1] * sin(theta_i[1]) + L[2] * sin(theta_i[1] + theta_i[2]);        //求解足尖在躯干坐标系下的坐标
+  p_i[0] = (L[0] + L[1] * cos(theta_i[1]) + L[2] * cos(theta_i[1] + theta_i[2])) * cos(theta_i[0]);
+  p_i[1] = (L[0] + L[1] * cos(theta_i[1]) + L[2] * cos(theta_i[1] + theta_i[2])) * sin(theta_i[0]);
+  p_i[2] = L[1] * sin(theta_i[1]) + L[2] * sin(theta_i[1] + theta_i[2]);      //求解足尖在对应腿部坐标系下的坐标
+  //四足机器人第二条腿
+  theta_i[3] = -(angle_i[3] - angle_0[3]) * PI / 180;
+  theta_i[4] = (angle_i[4] - angle_0[4]) * PI / 180;
+  theta_i[5] = -(angle_i[5] - angle_0[5]) * PI / 180;   //根据舵机角度和舵机安装方式求解模型关节角度，并转换为弧度制
+  P_i[3] = b / 2 + cos(B / 2 + theta_i[3]) * (L[0] + L[1] * cos(theta_i[4]) + L[2] * cos(theta_i[4] + theta_i[5]));
+  P_i[4] = a / 2 + sin(B / 2 + theta_i[3]) * (L[0] + L[1] * cos(theta_i[4]) + L[2] * cos(theta_i[4] + theta_i[5]));
+  P_i[5] = L[1] * sin(theta_i[4]) + L[2] * sin(theta_i[4] + theta_i[5]);        //求解足尖在躯干坐标系下的坐标
+  p_i[3] = (L[0] + L[1] * cos(theta_i[4]) + L[2] * cos(theta_i[4] + theta_i[5])) * cos(theta_i[3]);
+  p_i[4] = (L[0] + L[1] * cos(theta_i[4]) + L[2] * cos(theta_i[4] + theta_i[5])) * sin(theta_i[3]);
+  p_i[5] = L[1] * sin(theta_i[4]) + L[2] * sin(theta_i[4] + theta_i[5]);      //求解足尖在对应腿部坐标系下的坐标
+  //四足机器人第三条腿
+  theta_i[6] = -(angle_i[6] - angle_0[6]) * PI / 180;
+  theta_i[7] = (angle_i[7] - angle_0[7]) * PI / 180;
+  theta_i[8] = -(angle_i[8] - angle_0[8]) * PI / 180;   //根据舵机角度和舵机安装方式求解模型关节角度，并转换为弧度制
+  P_i[6] = -b / 2 - cos(B / 2 + theta_i[6]) * (L[0] + L[1] * cos(theta_i[7]) + L[2] * cos(theta_i[7] + theta_i[8]));
+  P_i[7] = -a / 2 - sin(B / 2 + theta_i[6]) * (L[0] + L[1] * cos(theta_i[7]) + L[2] * cos(theta_i[7] + theta_i[8]));
+  P_i[8] = L[1] * sin(theta_i[7]) + L[2] * sin(theta_i[7] + theta_i[8]);        //求解足尖在躯干坐标系下的坐标
+  p_i[6] = (L[0] + L[1] * cos(theta_i[7]) + L[2] * cos(theta_i[7] + theta_i[8])) * cos(theta_i[6]);
+  p_i[7] = (L[0] + L[1] * cos(theta_i[7]) + L[2] * cos(theta_i[7] + theta_i[8])) * sin(theta_i[6]);
+  p_i[8] = L[1] * sin(theta_i[7]) + L[2] * sin(theta_i[7] + theta_i[8]);      //求解足尖在对应腿部坐标系下的坐标
+  //四足机器人第四条腿
+  theta_i[9] = -(angle_i[9] - angle_0[9]) * PI / 180;
+  theta_i[10] = -(angle_i[10] - angle_0[10]) * PI / 180;
+  theta_i[11] = (angle_i[11] - angle_0[11]) * PI / 180;   //根据舵机角度和舵机安装方式求解模型关节角度，并转换为弧度制
+  P_i[9] = b / 2 + cos(B / 2 - theta_i[9]) * (L[0] + L[1] * cos(theta_i[10]) + L[2] * cos(theta_i[10] + theta_i[11]));
+  P_i[10] = -a / 2 - sin(B / 2 - theta_i[9]) * (L[0] + L[1] * cos(theta_i[10]) + L[2] * cos(theta_i[10] + theta_i[11]));
+  P_i[11] = L[1] * sin(theta_i[10]) + L[2] * sin(theta_i[10] + theta_i[11]);        //求解足尖在躯干坐标系下的坐标
+  p_i[9] = (L[0] + L[1] * cos(theta_i[10]) + L[2] * cos(theta_i[10] + theta_i[11])) * cos(theta_i[9]);
+  p_i[10] = (L[0] + L[1] * cos(theta_i[10]) + L[2] * cos(theta_i[10] + theta_i[11])) * sin(theta_i[9]);
+  p_i[11] = L[1] * sin(theta_i[10]) + L[2] * sin(theta_i[10] + theta_i[11]);      //求解足尖在对应腿部坐标系下的坐标
+
+  Serial.println();
+  for(int k=0;k<4;k++)
+  {
+    Serial.print("{第 ");
+    Serial.print(k+1);
+    Serial.print(" 条腿的足尖在躯干坐标系下的坐标[X, Y, Z]: [");
+    delay(100);
+    for (int i = 0;i<3;i++)
+    {
+      Serial.print(P_i[k*3+i]);     //串口打印足尖在躯干坐标系下的坐标值
+      delay(100);
+      if(i < 2)
+      {
+        Serial.print(",");
+      }
+    }
+    Serial.print("]。"); 
+    Serial.print("在腿部坐标系下的坐标[x, y, z]: ["); 
+    for (int i = 0;i<3;i++)
+    {
+      Serial.print(p_i[k*3+i]);     //串口打印足尖在腿部坐标系下的坐标值
+      delay(100);
+      if(i < 2)
+      {
+        Serial.print(",");
+      }
+    }
+    Serial.println("]");
+    delay(100);
+  }
+}
+
+void leg_pose_leg(int n, float pi[3], int ud_temp, int step, int d_n)   //利用足尖的腿部坐标系坐标控制单腿运动
+//输入项：
+//    n:足尖对应的腿编号，有效值（1，2，3，4）。
+//    pi:设定的足尖的腿部坐标系坐标。
+//    ud_temp:0对应理论模型中的α形态（默认形态），其它对应β形态（可用于翻着爬行或其它需求）。
+//    step：速度，1最快，数值越大速度越慢。
+//    d_n:=0时立即执行。其它情况，只计算不执行。
+{
+  int k;    //k代表足尖由起始点到目标点的线段分成k份
+  if(d_n != 0)
+    k = 1;    //因为如果只计算，则不需要分段，所以k=1
+  else    //将当前位置和目标位置之间的线段分成多段
+  {
+    float D = pow((pow(p_i[3*(n-1)]-pi[0],2) + pow(p_i[3*(n-1)+1]-pi[1],2) + pow(p_i[3*(n-1)+1]-pi[1],2)),0.5);   //计算线段总长
+    int d = 150;    //每段长度，单位毫米
+    k = int(D / d) + 1;   //代表线段分成k份，每份长度小于d,+1的作用是当间距很小的时候k=1而不是k=0
+  }
+  Serial.print("足尖轨迹划分为");
+  Serial.print(k);
+  Serial.println("段");
+  for(int i=0;i<k;i++)
+  {
+    float xi = p_i[3*(n-1)] + (pi[0] - p_i[3*(n-1)]) * (i + 1) / k;
+    float yi = p_i[3*(n-1)+1] + (pi[1] - p_i[3*(n-1)+1]) * (i + 1) / k;
+    float zi = p_i[3*(n-1)+2] + (pi[2] - p_i[3*(n-1)+2]) * (i + 1) / k;
+    theta_i[3*(n-1)] = atan2(yi, xi);    //求解关节一的角度
+    float A = xi * cos(theta_i[3*(n-1)]) + yi * sin(theta_i[3*(n-1)]);
+    float R1 = zi;
+    float R2 = A - L[0];
+    float R3 = (pow(R1,2) + pow(R2,2) + pow(L[1],2) - pow(L[2],2)) / (2 * L[1]);    //求解中间变量
+    float t;
+    if((R2 + R3 == 0)and(R1 != 0))
+    {
+      t = (R3 - R2) / (2 * R1);
+    }
+    else if((R2 + R3 != 0)and(R1 != 0))
+    {
+      if(pow(R1,2) + pow(R2,2) - pow(R3,2) < 0)
+        Serial.println("目标位置超出工作空间！");
+      else
+      {
+        if(ud_temp == 0)
+          t = (R1 + pow((pow(R1,2) + pow(R2,2) - pow(R3,2)),0.5)) / (R2 + R3);
+        else
+          t = (R1 - pow((pow(R1,2) + pow(R2,2) - pow(R3,2)),0.5)) / (R2 + R3);
+      }
+    }
+    else
+    {
+      if(ud_temp == 0)
+        t = pow(((R2 - R3) / (R2 + R3)),0.5);
+      else
+        t = -pow(((R2 - R3) / (R2 + R3)),0.5);
+    }
+    theta_i[3*(n-1)+1] = 2 * atan(t);    //求解关节二的角度
+    theta_i[3*(n-1)+2] = atan2((R1 - L[1] * sin(theta_i[3*(n-1)+1])), (R2 - L[1] * cos(theta_i[3*(n-1)+1]))) - theta_i[3*(n-1)+1];   //求解关节三的角度
+    for(int i=0;i<3;i++)
+    {
+      theta_i[3*(n-1)+i] = theta_i[3*(n-1)+i] * 180 /PI;
+    }
+    if(n == 1)
+    {
+      angle_i[0] = angle_0[0] - theta_i[0];
+      angle_i[1] = angle_0[1] - theta_i[1];
+      angle_i[2] = angle_0[2] + theta_i[2];
+    }
+    else if(n == 2)
+    {
+      angle_i[3] = angle_0[3] - theta_i[3];
+      angle_i[4] = angle_0[4] + theta_i[4];
+      angle_i[5] = angle_0[5] - theta_i[5];
+    }
+    else if(n == 3)
+    {
+      angle_i[6] = angle_0[6] - theta_i[6];
+      angle_i[7] = angle_0[7] + theta_i[7];
+      angle_i[8] = angle_0[8] - theta_i[8];
+    }
+    else if(n == 4)
+    {
+      angle_i[9] = angle_0[9] - theta_i[9];
+      angle_i[10] = angle_0[10] - theta_i[10];
+      angle_i[11] = angle_0[11] + theta_i[11];    //根据模型关节角度和舵机安装方式求解舵机角度，单位度
+    }
+    else
+      Serial.println("n输入有误！n:足尖对应的腿编号，有效值（1，2，3，4）");
+    if(d_n == 0)
+    {
+      for(int i=0;i<3;i++)
+      {
+        se.set_angle(idlist[3*(n-1)+i],angle_i[3*(n-1)+i],step);    //控制四足机器人各关节运动到目标角度
+        delay(10/step);   //确保舵机运动到位
+      }
+    }
+  }
+  for(int i=0;i<3;i++)
+  {
+    if(n == 1)
+    {
+      P_i[i] = TOi0[i][0] * pi[0] + TOi0[i][1] * pi[1] + TOi0[i][2] * pi[2] + TOi0[i][3];    //计算第一条腿的足尖在躯干坐标系中的坐标
+    }
+    else if(n == 2)
+    {
+      P_i[i+3] = TOi1[i][0] * pi[0] + TOi1[i][1] * pi[1] + TOi1[i][2] * pi[2] + TOi1[i][3];    //计算第二条腿的足尖在躯干坐标系中的坐标
+    }
+    else if(n == 3)
+    {
+      P_i[i+6] = TOi2[i][0] * pi[0] + TOi2[i][1] * pi[1] + TOi2[i][2] * pi[2] + TOi2[i][3];    //计算第三条腿的足尖在躯干坐标系中的坐标
+    }
+    else if(n == 4)
+    {
+      P_i[i+9] = TOi3[i][0] * pi[0] + TOi3[i][1] * pi[1] + TOi3[i][2] * pi[2] + TOi3[i][3];    //计算第四条腿的足尖在躯干坐标系中的坐标
+    }
+  }
+}
+
+void leg_pose_body(int n, float Pi[3], int ud_temp, int step, int d_n)    //利用足尖的躯干坐标系坐标控制单腿运动
+//输入项：
+//    n:足尖对应的腿编号，有效值（1，2，3，4）
+//    Pi:设定的足尖的躯干坐标系坐标。
+//    ud_temp:0对应理论模型中的α形态（默认形态），其它对应β形态（可用于翻着爬行或其它需求）。
+//    step：速度，1最快，数值越大速度越慢
+//    d_n:=0时立即执行。其它情况，只计算不执行
+{
+  float Xi = Pi[0];
+  float Yi = Pi[1];
+  float Zi = Pi[2];   //足尖在躯干坐标系下的坐标
+  float xi,yi,zi;
+  if(n == 1)
+  {
+    xi = -Xi * cos(B / 2) + Yi * sin(B / 2) - (b * cos(B / 2) + a * sin(B / 2)) / 2;
+    yi = -Xi * cos(B / 2) - Yi * sin(B / 2) - (b * sin(B / 2) - a *cos(B / 2)) / 2;
+    zi = Zi;
+  }
+  else if(n == 2)
+  {
+    xi = Xi * cos(B / 2) + Yi * sin(B / 2) - (b * cos(B / 2) + a * sin(B / 2)) / 2;
+    yi = -Xi * cos(B / 2) + Yi * sin(B / 2) - (-b * sin(B / 2) + a *cos(B / 2)) / 2;
+    zi = Zi;
+  }
+  else if(n == 3)
+  {
+    xi = -Xi * cos(B / 2) - Yi * sin(B / 2) - (b * cos(B / 2) + a * sin(B / 2)) / 2;
+    yi = Xi * cos(B / 2) - Yi * sin(B / 2) - (-b * sin(B / 2) + a *cos(B / 2)) / 2;
+    zi = Zi;
+  }
+  else if(n == 4)
+  {
+    xi = Xi * cos(B / 2) - Yi * sin(B / 2) - (b * cos(B / 2) + a * sin(B / 2)) / 2;
+    yi = Xi * cos(B / 2) + Yi * sin(B / 2) - (b * sin(B / 2) - a *cos(B / 2)) / 2;
+    zi = Zi;                                                            //求解足尖在腿部坐标系的坐标
+  }
+  else
+    Serial.println("n输入有误！n:足尖对应的腿编号，有效值（1，2，3，4）");
+  float xyz[3] = {xi, yi, zi};
+  leg_pose_leg(n, xyz, ud_temp, step, d_n);   //调用“利用足尖的腿部坐标系坐标控制单腿运动”的函数，完成剩余计算
+}
+
+void move_body(float XYZ[3], int ud_temp, int step)
+//    功能说明：
+//        需要注意的是，平移是躯干初始姿态相对目标姿态的关系。因没有控制舵机的速度关系，所以运动过程不是严格的平移运动。
+//    输入项：
+//        XYZ:躯干沿着躯干坐标系各轴线方向平移的坐标；
+//        ud_temp:0对应理论模型中的α形态（默认形态），其它对应β形态（可用于翻着爬行或其它需求）
+//        step：速度，1最快，数值越大速度越慢
+//例如躯干向前平移d距离，这个“向前”是我们以地面为参照物描述的。
+//实现方法是所有足尖相对躯干“向后”平移d距离。根据这个规律得出足尖的目标坐标。
+{
+  for(int i=0;i<4;i++)
+  {
+    for(int j=0;j<3;j++)
+    {
+      P_i[3*i+j] = P_i[3*i+j] - XYZ[j];   //求解足尖各躯干坐标系下目标坐标
+    }
+    float Pi[3] = {P_i[3*i], P_i[3*i+1], P_i[3*i+2]};
+    leg_pose_body(i+1,Pi,ud_temp,step,1);   //完成各腿的舵机目标角度的计算
+  }
+  se.set_angles(idlist, angle_i, step, 12);   //控制各条腿的舵机完成躯干平移动作
+  delay(1000);
+  Serial.println("完成躯干平移动作");
+}
+
+void setup()
+{
+  Serial.begin(115200);  // 打开串口，设置波特率为115200 bps
+  show_foot_tip_body();   //查看当前足尖点位置坐标
+  delay(200);
+  float Pi1[3] = {-150,150,-50};
+  float Pi2[3] = {150,150,-50};
+  float Pi3[3] = {-150,-150,-50};
+  float Pi4[3] = {150,-150,-50};
+  leg_pose_body(1,Pi1,0,50,0);    //利用足尖的躯干坐标系坐标控制单腿运动
+  leg_pose_body(2,Pi2,0,50,0);    //利用足尖的躯干坐标系坐标控制单腿运动
+  leg_pose_body(3,Pi3,0,50,0);    //利用足尖的躯干坐标系坐标控制单腿运动
+  leg_pose_body(4,Pi4,0,50,0);    //利用足尖的躯干坐标系坐标控制单腿运动
+  
+  Serial.println();
+  Serial.print("{");
+  for(int j=0;j<4;j++)
+  {
+    delay(100);
+    for (int i = 0;i<3;i++)
+    {
+      if(i == 0)
+        Serial.print("[");
+      Serial.print(angle_i[3*j+i]);   //打印腿部舵机角度
+      if(i < 2)
+      {
+        Serial.print(",");
+      }
+      else if(i == 2)
+      {
+        if(j == 3)
+          Serial.print("]");
+        else
+          Serial.print("],");
+      }
+    }
+  }
+  Serial.print("}");
+
+  Serial.println();
+  Serial.print("{");
+  for(int j=0;j<4;j++)
+  {
+    delay(100);
+    for (int i = 0;i<3;i++)
+    {
+      if(i == 0)
+        Serial.print("[");
+      Serial.print(P_i[3*j+i]);   //打印足尖在全局坐标系下的坐标
+      if(i < 2)
+      {
+        Serial.print(",");
+      }
+      else if(i == 2)
+      {
+        if(j == 3)
+          Serial.print("]");
+        else
+          Serial.print("],");
+      }
+    }
+  }
+  Serial.print("}");
+
+  float XYZ[3] = {0,0,100};
+  move_body(XYZ, 0, 100);   //调用躯干平移函数控制躯干平移运动
+
+    Serial.println();
+  Serial.print("{");
+  for(int j=0;j<4;j++)
+  {
+    delay(100);
+    for (int i = 0;i<3;i++)
+    {
+      if(i == 0)
+        Serial.print("[");
+      Serial.print(angle_i[3*j+i]);   //打印腿部舵机角度
+      if(i < 2)
+      {
+        Serial.print(",");
+      }
+      else if(i == 2)
+      {
+        if(j == 3)
+          Serial.print("]");
+        else
+          Serial.print("],");
+      }
+    }
+  }
+  Serial.print("}");
+
+  Serial.println();
+  Serial.print("{");
+  for(int j=0;j<4;j++)
+  {
+    delay(100);
+    for (int i = 0;i<3;i++)
+    {
+      if(i == 0)
+        Serial.print("[");
+      Serial.print(P_i[3*j+i]);   //打印足尖在全局坐标系下的坐标
+      if(i < 2)
+      {
+        Serial.print(",");
+      }
+      else if(i == 2)
+      {
+        if(j == 3)
+          Serial.print("]");
+        else
+          Serial.print("],");
+      }
+    }
+  }
+  Serial.print("}");
+}
+
+void loop()//Arduino的循环语句
+{
+} 

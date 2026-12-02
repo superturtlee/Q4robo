@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q4 四足机器人仿真</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div><span class="badge">Q4</span><strong>四足机器人仿真</strong><span class="sub">INO → 舵机 → 物理环境</span></div><div class="connection"><i id="light"></i><span id="connection">连接中</span></div></header>
+<main><aside>
+<div class="section-label">程序</div>
+<label for="example">资源包示例</label><select id="example"></select>
+<div class="file-row"><label class="file-button" for="file">打开 .ino 文件</label><input id="file" type="file" accept=".ino,.cpp" hidden><span id="filename">trot_forward.ino</span></div>
+<label for="source">程序内容 <span class="muted">可编辑后运行</span></label><textarea id="source" spellcheck="false" aria-label="INO 程序"></textarea>
+<div class="run-options"><label>运行时长 <input id="seconds" type="number" value="15" min="0.1" max="300" step="1"> 秒</label><label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+<div class="buttons"><button id="run" class="primary">编译并运行</button><button id="pause">暂停</button><button id="stop">停止</button><button id="reset">重置</button></div>
+<div id="error" role="alert" hidden></div>
+<div class="friction-panel"><div class="friction-title"><label for="friction">地面摩擦系数 μ</label><span id="friction-live">生效值：—</span></div>
+<div class="friction-inputs"><input id="friction" type="range" min="0" max="5" step="0.05" value="2" aria-label="地面摩擦系数滑块"><input id="friction-number" type="number" min="0" max="5" step="0.05" value="2" aria-label="地面摩擦系数数值"></div>
+<div class="friction-presets"><button data-friction="0.2">低摩擦 0.2</button><button data-friction="1">常规 1.0</button><button data-friction="2">高抓地 2.0</button><button data-friction="3">更高 3.0</button></div>
+<p>运行中即时生效，重置后保留。数值越大，滑动阻力上限越高。</p></div>
+<details><summary>环境与输入</summary><p>MuJoCo · 重力 9.81 m/s² · 物理步长 2 ms<br>12 个驱动关节 · 自由浮动底盘 · 足地接触</p>
+<label class="check"><input id="follow" type="checkbox" checked> 相机跟随机器人</label>
+<label class="check"><input id="wire" type="checkbox"> 显示线框</label>
+<label class="check"><input id="pin2" type="checkbox"> 数字输入 D2 = HIGH</label>
+<label class="check"><input id="pin3" type="checkbox"> 数字输入 D3 = HIGH</label>
+<p class="muted">支持此资源包的 A15 舵机接口。质量、摩擦、扭矩为估算值，可在 physics.json 调整。仅运行你信任的本地代码。</p></details>
+</aside>
+<section id="viewport"><div id="canvas"></div><div class="scene-top"><span id="status" class="pill">准备就绪</span><span class="pill soft">110 × 110 mm · 连杆 36.5 / 100 / 123 mm</span></div>
+<div class="views"><button data-view="iso">立体</button><button data-view="top">俯视</button><button data-view="front">正视</button></div>
+<div id="loading">正在加载三维模型…</div>
+<div class="metrics"><div><small>仿真时间</small><b id="time">0.00 <em>s</em></b></div><div><small>平面位移</small><b id="distance">0.0 <em>mm</em></b></div><div><small>躯干高度</small><b id="height">52.0 <em>mm</em></b></div><div><small>平面速度</small><b id="velocity">0.0 <em>mm/s</em></b></div><div><small>着地足数</small><b id="contact">0 / 4</b></div></div>
+<div class="scene-hint">左键旋转 · 滚轮缩放 · 右键平移 · 网格 100 mm · 绿色圆环表示足端正在接触地面</div></section>
+<section class="bottom"><div class="joints"><div class="section-label">关节角度 <span class="muted">实际 / 目标 °</span></div><table><thead><tr><th>腿</th><th>髋偏航</th><th>肩俯仰</th><th>膝俯仰</th></tr></thead><tbody id="joints"></tbody></table></div><div class="console"><div class="console-head"><span class="section-label">运行日志 / Serial</span><button id="report">下载运行报告</button></div><pre id="logs">选择示例或打开 .ino 文件，然后点击“编译并运行”。</pre><form id="serial-form"><input id="serial-input" type="text" maxlength="4096" placeholder="串口输入，Enter 发送" aria-label="串口输入"><select id="serial-ending" aria-label="串口换行"><option value="newline">换行 LF</option><option value="none">无换行</option><option value="crlf">CRLF</option><option value="cr">回车 CR</option></select><button id="serial-send" type="submit">发送</button></form><div id="serial-status">程序通过 Serial 读取输入；仅发送文本不会自动控制步态。</div></div></section>
+</main>
+<script src="/static/three.min.js"></script><script src="/static/OrbitControls.js"></script><script src="/static/app.js"></script>
+</body></html>
